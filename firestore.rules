@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // No public or ordinary-user access. Only an authenticated user with the
+    // server-assigned custom admin claim can read or write the shared workspace.
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.admin == true;
+    }
+  }
+}
