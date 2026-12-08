@@ -11,6 +11,10 @@
       "scripts/**",
       "set-admin-claim.mjs",
       "**/.*",
+      ".git/**",
+      "**/.git/**",
+      ".firebase/**",
+      "**/.firebase/**",
       "**/node_modules/**"
     ],
     "headers": [
